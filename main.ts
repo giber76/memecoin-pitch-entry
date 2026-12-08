@@ -25,6 +25,14 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const PITCH =
   "Undo is the memecoin that lets you take back every bad trade you've ever made \u2014 except this one, which is final.";
 
+// Gate self-check: the pitch must be UTF-8 text of 1 to 160 characters
+// and not only whitespace before it is written, or the gate refuses it.
+if (PITCH.length < 1 || PITCH.length > 160 || !/\S/.test(PITCH)) {
+  throw new Error(
+    `gate self-check failed: pitch must be 1-160 non-whitespace characters, got ${PITCH.length}`,
+  );
+}
+
 const dest = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 // In the grader /output is a mount point: create it when it is missing,
